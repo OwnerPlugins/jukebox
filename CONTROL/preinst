@@ -1,0 +1,8 @@
+#!/bin/sh
+# MovieJukebox - pre-installation (busybox sh)
+# Pictures and compiled files of an older version; settings and films are not kept here.
+for PLUGIN_DIR in /usr/lib/enigma2/python/Plugins/Extensions/MovieJukebox \
+                  /usr/lib64/enigma2/python/Plugins/Extensions/MovieJukebox; do
+    [ -d "$PLUGIN_DIR" ] && rm -rf "$PLUGIN_DIR"
+done
+exit 0

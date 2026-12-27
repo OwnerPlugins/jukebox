@@ -1,0 +1,221 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MovieJukebox 1.1\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "All"
+msgstr "Tutti"
+
+msgid "Back"
+msgstr "Indietro"
+
+msgid "Blue"
+msgstr "Blu"
+
+msgid "Burn to DVD..."
+msgstr "Masterizza su DVD..."
+
+msgid "Cutlist Editor"
+msgstr "Editor dei tagli"
+
+msgid "DVDPlayer is not installed!"
+msgstr "DVDPlayer non è installato!"
+
+msgid "Delete movie"
+msgstr "Elimina il film"
+
+msgid "Delete this title?"
+msgstr "Eliminare questo titolo?"
+
+msgid "Did you find the movie you searched for?"
+msgstr "Hai trovato il film che cercavi?"
+
+msgid "Don't show extended informations"
+msgstr "Nascondi trama e dettagli"
+
+msgid "Don't show sub directories"
+msgstr "Nascondi le sottocartelle"
+
+msgid "Film"
+msgstr "Film"
+
+msgid "Folder"
+msgstr "Cartella"
+
+msgid "GENRE"
+msgstr "GENERE"
+
+msgid "Gold"
+msgstr "Oro"
+
+msgid "Green"
+msgstr "Verde"
+
+msgid "MENU: choose the folders of your films."
+msgstr "MENU: scegli le cartelle dei tuoi film."
+
+msgid "Magenta"
+msgstr "Magenta"
+
+msgid "Mark as series"
+msgstr "Segna come serie"
+
+msgid "Movie Jukebox"
+msgstr "Movie Jukebox"
+
+msgid "Neon colour"
+msgstr "Colore del neon"
+
+msgid "New tag..."
+msgstr "Nuovo tag..."
+
+msgid "No films found."
+msgstr "Nessun film trovato."
+
+msgid "No films with this letter and genre."
+msgstr "Nessun film con questa lettera e questo genere."
+
+msgid "Number keys"
+msgstr "Tasti numerici"
+
+msgid "Orange"
+msgstr "Arancione"
+
+msgid "Please select the locations..."
+msgstr "Scegli le cartelle dei film..."
+
+msgid "Please select the movie path..."
+msgstr "Scegli la cartella dei film..."
+
+msgid "Putting the films in place..."
+msgstr "Sto mettendo a posto i film..."
+
+msgid "Quick list"
+msgstr "Elenco rapido"
+
+msgid "Red"
+msgstr "Rosso"
+
+msgid "Remove series marker"
+msgstr "Togli il segno di serie"
+
+msgid "SELECTION"
+msgstr "SELEZIONE"
+
+msgid "Search IMDb"
+msgstr "Cerca su IMDb"
+
+msgid "Select movie path"
+msgstr "Scegli la cartella dei film"
+
+msgid "Select user locations"
+msgstr "Scegli le mie cartelle"
+
+msgid "Select..."
+msgstr "Scegli..."
+
+msgid "Series"
+msgstr "Serie"
+
+msgid "Show extended informations"
+msgstr "Mostra trama e dettagli"
+
+msgid "Show movies from all bookmarks"
+msgstr "Mostra i film di tutti i segnalibri"
+
+msgid "Show movies from selected bookmark"
+msgstr "Mostra i film della cartella scelta"
+
+msgid "Show movies from user selected locations"
+msgstr "Mostra i film delle mie cartelle"
+
+msgid "Show sub directories"
+msgstr "Mostra le sottocartelle"
+
+msgid "Sort by date ascending"
+msgstr "Ordina per data, dal più vecchio"
+
+msgid "Sort by date descending"
+msgstr "Ordina per data, dal più recente"
+
+msgid "Sort by name ascending"
+msgstr "Ordina per nome, dalla A"
+
+msgid "Sort by name descending"
+msgstr "Ordina per nome, dalla Z"
+
+msgid "Start the moving parts"
+msgstr "Avvia le parti in movimento"
+
+msgid "Stop playing this movie?"
+msgstr "Interrompere questo film?"
+
+msgid "Stop the moving parts"
+msgstr "Ferma le parti in movimento"
+
+msgid "Tag Editor"
+msgstr "Modifica tag"
+
+msgid "The IMDb plugin is not installed."
+msgstr "Il plugin IMDb non è installato."
+
+msgid "The IMDb plugin of this image can't be used."
+msgstr "Il plugin IMDb di questa immagine non è utilizzabile."
+
+msgid "The disk does not accept the change."
+msgstr "Il disco non accetta la modifica."
+
+msgid "The folder and everything in it will be deleted."
+msgstr "Verrà eliminata la cartella con tutto il suo contenuto."
+
+msgid "The new neon lights up the next time you open the jukebox."
+msgstr "Il nuovo neon si accende alla prossima apertura del jukebox."
+
+msgid "There are already IMDb informations. Search again?"
+msgstr "Ci sono già informazioni da IMDb. Cercare di nuovo?"
+
+msgid "Which genre?"
+msgstr "Quale genere?"
+
+msgid "Your films in a neon jukebox"
+msgstr "I tuoi film in un jukebox al neon"
+
+msgid "close"
+msgstr "chiudi"
+
+msgid "code"
+msgstr "codice"
+
+msgid "delete"
+msgstr "elimina"
+
+msgid "film code"
+msgstr "codice del film"
+
+msgid "genre"
+msgstr "genere"
+
+msgid "letter"
+msgstr "lettera"
+
+msgid "list"
+msgstr "elenco"
+
+msgid "newest first"
+msgstr "dal nuovo"
+
+msgid "oldest first"
+msgstr "dal vecchio"
+
+msgid "options"
+msgstr "opzioni"
+
+msgid "sort"
+msgstr "ordina"
+
+msgid "watch"
+msgstr "guarda"

@@ -1,0 +1,221 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: MovieJukebox 1.1\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "All"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Blue"
+msgstr ""
+
+msgid "Burn to DVD..."
+msgstr ""
+
+msgid "Cutlist Editor"
+msgstr ""
+
+msgid "DVDPlayer is not installed!"
+msgstr ""
+
+msgid "Delete movie"
+msgstr ""
+
+msgid "Delete this title?"
+msgstr ""
+
+msgid "Did you find the movie you searched for?"
+msgstr ""
+
+msgid "Don't show extended informations"
+msgstr ""
+
+msgid "Don't show sub directories"
+msgstr ""
+
+msgid "Film"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "GENRE"
+msgstr ""
+
+msgid "Gold"
+msgstr ""
+
+msgid "Green"
+msgstr ""
+
+msgid "MENU: choose the folders of your films."
+msgstr ""
+
+msgid "Magenta"
+msgstr ""
+
+msgid "Mark as series"
+msgstr ""
+
+msgid "Movie Jukebox"
+msgstr ""
+
+msgid "Neon colour"
+msgstr ""
+
+msgid "New tag..."
+msgstr ""
+
+msgid "No films found."
+msgstr ""
+
+msgid "No films with this letter and genre."
+msgstr ""
+
+msgid "Number keys"
+msgstr ""
+
+msgid "Orange"
+msgstr ""
+
+msgid "Please select the locations..."
+msgstr ""
+
+msgid "Please select the movie path..."
+msgstr ""
+
+msgid "Putting the films in place..."
+msgstr ""
+
+msgid "Quick list"
+msgstr ""
+
+msgid "Red"
+msgstr ""
+
+msgid "Remove series marker"
+msgstr ""
+
+msgid "SELECTION"
+msgstr ""
+
+msgid "Search IMDb"
+msgstr ""
+
+msgid "Select movie path"
+msgstr ""
+
+msgid "Select user locations"
+msgstr ""
+
+msgid "Select..."
+msgstr ""
+
+msgid "Series"
+msgstr ""
+
+msgid "Show extended informations"
+msgstr ""
+
+msgid "Show movies from all bookmarks"
+msgstr ""
+
+msgid "Show movies from selected bookmark"
+msgstr ""
+
+msgid "Show movies from user selected locations"
+msgstr ""
+
+msgid "Show sub directories"
+msgstr ""
+
+msgid "Sort by date ascending"
+msgstr ""
+
+msgid "Sort by date descending"
+msgstr ""
+
+msgid "Sort by name ascending"
+msgstr ""
+
+msgid "Sort by name descending"
+msgstr ""
+
+msgid "Start the moving parts"
+msgstr ""
+
+msgid "Stop playing this movie?"
+msgstr ""
+
+msgid "Stop the moving parts"
+msgstr ""
+
+msgid "Tag Editor"
+msgstr ""
+
+msgid "The IMDb plugin is not installed."
+msgstr ""
+
+msgid "The IMDb plugin of this image can't be used."
+msgstr ""
+
+msgid "The disk does not accept the change."
+msgstr ""
+
+msgid "The folder and everything in it will be deleted."
+msgstr ""
+
+msgid "The new neon lights up the next time you open the jukebox."
+msgstr ""
+
+msgid "There are already IMDb informations. Search again?"
+msgstr ""
+
+msgid "Which genre?"
+msgstr ""
+
+msgid "Your films in a neon jukebox"
+msgstr ""
+
+msgid "close"
+msgstr ""
+
+msgid "code"
+msgstr ""
+
+msgid "delete"
+msgstr ""
+
+msgid "film code"
+msgstr ""
+
+msgid "genre"
+msgstr ""
+
+msgid "letter"
+msgstr ""
+
+msgid "list"
+msgstr ""
+
+msgid "newest first"
+msgstr ""
+
+msgid "oldest first"
+msgstr ""
+
+msgid "options"
+msgstr ""
+
+msgid "sort"
+msgstr ""
+
+msgid "watch"
+msgstr ""

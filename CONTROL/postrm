@@ -1,0 +1,13 @@
+#!/bin/sh
+# MovieJukebox - post-removal (busybox sh)
+# Only on a real removal: during an upgrade the new files are already in place.
+case "$1" in
+    remove|purge) ;;
+    *) exit 0 ;;
+esac
+for PLUGIN_DIR in /usr/lib/enigma2/python/Plugins/Extensions/MovieJukebox \
+                  /usr/lib64/enigma2/python/Plugins/Extensions/MovieJukebox; do
+    [ -d "$PLUGIN_DIR" ] && rm -rf "$PLUGIN_DIR"
+done
+echo "Movie Jukebox removed - restart the GUI"
+exit 0

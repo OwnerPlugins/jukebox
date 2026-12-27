@@ -1,0 +1,13 @@
+Package: enigma2-plugin-extensions-moviejukebox
+Version: 1.1
+Section: extra
+Priority: optional
+Architecture: all
+Maintainer: Lululla
+License: GPLv3
+Homepage: https://github.com/Belfagor2005/jukebox
+Source: enigma2-plugin-extensions-moviejukebox
+Description: Movie Jukebox - your films in a neon jukebox
+ Covers of the films in a jukebox cabinet, by letter and by genre,
+ with a code for every film, series, DVD and IMDb plots.
+ Original plugin by AliAbdul.

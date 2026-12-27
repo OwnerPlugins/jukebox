@@ -1,0 +1,7 @@
+#!/bin/sh
+echo "======================================================="
+echo " Movie Jukebox installed - restart the GUI to load it"
+echo " Menu -> Plugins -> Movie Jukebox"
+echo "                 by Lululla"
+echo "======================================================="
+exit 0
