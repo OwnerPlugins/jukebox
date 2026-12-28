@@ -1,7 +1,7 @@
 <h1 align="center">🎬 Movie Jukebox for Enigma2</h1>
 
 <p align="center">
-  <a href="https://github.com/Belfagor2005/jukebox"><img src="https://img.shields.io/badge/Version-1.1-blue.svg" alt="Version 1.1"></a>
+  <a href="https://github.com/Belfagor2005/jukebox"><img src="https://img.shields.io/badge/Version-1.2-blue.svg" alt="Version 1.2"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="GPLv3"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.x-yellow.svg" alt="Python 3"></a>
   <a href="https://github.com/Belfagor2005/jukebox/actions/workflows/pylint.yml"><img src="https://github.com/Belfagor2005/jukebox/actions/workflows/pylint.yml/badge.svg" alt="pylint"></a>
@@ -35,7 +35,7 @@ wget -q "https://raw.githubusercontent.com/Belfagor2005/jukebox/main/installer.s
 ```
 
 or copy the ipk to `/tmp` and run
-`opkg install /tmp/enigma2-plugin-extensions-moviejukebox_1.1_all.ipk`. Then restart the GUI.
+`opkg install /tmp/enigma2-plugin-extensions-moviejukebox_1.2_all.ipk`. Then restart the GUI.
 
 Optional plugins, used only when installed: IMDb, DVDPlayer, CutListEditor, DVDBurn.
 
@@ -51,17 +51,27 @@ Optional plugins, used only when installed: IMDb, DVDPlayer, CutListEditor, DVDB
 | 🟢 GREEN | list of the films |
 | 🟡 YELLOW | sort |
 | 🔵 BLUE | choose the genre |
-| INFO | IMDb |
+| INFO | poster and plot from TMDB (or IMDb) |
 | MENU | options |
 | EXIT | up one folder / close |
 
-## Covers
+## Posters and plots
 
-The plugin does not download covers. It shows the first one it finds:
+The first time films without a poster or a plot are found, the plugin asks whether to download
+them from TMDB; then it does it by itself (MENU: Automatic download). They are saved in the
+folder of the film, so they are downloaded only once:
 
-- `film.mkv.png` or `film.mkv.jpg`
-- `film.png`, `film.jpg` or `film-poster.jpg`
-- for a folder or a DVD: `cover`, `folder`, `poster` or `movie` (`.png` / `.jpg`) inside it
+- `film.jpg` next to `film.mkv`, `poster.jpg` in a folder or a DVD
+- genres and plot in `film.mkv.imdb`
+
+A poster is downloaded by itself only when the title is close enough. For the others press
+**INFO** and choose the right film, or type another title.
+
+The automatic download never replaces your own pictures. The first one found is shown:
+`film.jpg`, `film.mkv.png` / `.jpg`, `film.png`, `film-poster.jpg`; in a folder or a DVD
+`poster`, `cover`, `folder` or `movie`.
+
+To use a TMDB key of your own write it in `/etc/enigma2/moviejukebox_tmdb.key`.
 
 ## Translations
 
@@ -72,3 +82,4 @@ The plugin does not download covers. It shows the first one it finds:
 - Original Movie Jukebox by **AliAbdul**
 - Development by **Lululla**
 - Font: Inter, SIL Open Font License
+- This product uses the TMDB API but is not endorsed or certified by TMDB.

@@ -1,8 +1,8 @@
 #!/bin/sh
 # MovieJukebox installer: wget -q "https://raw.githubusercontent.com/Belfagor2005/jukebox/main/installer.sh" -O - | /bin/sh
 
-version='1.1'
-changelog='\nNew jukebox look, film codes, covers, HD and FHD pictures'
+version='1.2'
+changelog='\nPosters and plots from TMDB and IMDb, saved in the folders of the films'
 
 TMPPATH=/tmp/MovieJukebox-install
 FILEPATH=/tmp/MovieJukebox-main.tar.gz
@@ -102,7 +102,7 @@ fi
 
 # Never replace a working plugin with an incomplete archive
 MISSING=""
-for f in plugin.py __init__.py jukebox.py movies.py player.py settings.py skin.py keymap.xml \
+for f in plugin.py __init__.py jukebox.py movies.py player.py settings.py skin.py tmdb.py keymap.xml \
          images/fhd/cabinet/cabinet.png images/hd/cabinet/cabinet.png; do
     [ -f "$SRC/$f" ] || MISSING="$MISSING $f"
 done

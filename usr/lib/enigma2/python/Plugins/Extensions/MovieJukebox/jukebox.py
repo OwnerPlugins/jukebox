@@ -3,9 +3,10 @@
 """The jukebox: the films as covers in the windows of a neon cabinet."""
 from __future__ import absolute_import
 import io
-from os import remove
-from os.path import dirname, isfile
+from os import listdir, remove
+from os.path import basename, dirname, isfile, splitext
 from shutil import rmtree
+import time
 
 from Components.ActionMap import ActionMap, NumberActionMap
 from Components.config import config
@@ -19,9 +20,10 @@ from Screens.Screen import Screen
 from Tools.Directories import fileExists, resolveFilename, SCOPE_PLUGINS
 from Tools.LoadPixmap import LoadPixmap
 from Tools.NumericalTextInput import NumericalTextInput
+from twisted.internet import threads
 
-from . import _, isDreamOS
-from .movies import DIGITS, MovieScanner, allTags, splitTags
+from . import _, isDreamOS, tmdb
+from .movies import DIGITS, PLAYABLE, MovieScanner, allTags, extension, splitTags
 from .player import JukeboxPlayer, movieRef
 from .settings import NEON, SORTS, cfg
 from .skin import CELLS, COLUMNS, FLAT, LETTERS, X, Y, buildSkin, cellPosition, image
@@ -32,6 +34,8 @@ TICK = 100  # ms
 INFO_LINES, INFO_COLUMNS = 5, 46  # Size of a page of the plot.
 INFO_TIME = 7000
 CODE_TIMEOUT = 3000
+DECODE_TIMEOUT = 5000  # A picture that can't be read must not stop the others.
+MAX_ERRORS = 3  # Network errors in a row: stop the downloads.
 ERRORS = (OSError, IOError)
 
 
@@ -41,19 +45,20 @@ def installed(plugin):
 
 
 def pages(text):
-    """The plot in pages of INFO_LINES lines."""
-    lines = []
+    """The plot in pages of INFO_LINES lines.  A line break only where the text has one: the
+    others are left to the label, that knows the real width of the letters."""
+    lines = []  # (text, end of the line)
     for paragraph in text.split("\n"):
         line = ""
         for word in paragraph.split():
             if line and len(line) + 1 + len(word) > INFO_COLUMNS:
-                lines.append(line)
+                lines.append((line, " "))
                 line = word
             else:
                 line = (line + " " + word).strip()
         if line:
-            lines.append(line)
-    return [" ".join(lines[i:i + INFO_LINES])
+            lines.append((line, "\n"))
+    return ["".join(line + end for line, end in lines[i:i + INFO_LINES]).strip()
             for i in range(0, len(lines), INFO_LINES)] or [""]
 
 
@@ -94,6 +99,13 @@ class MovieJukebox(Screen):
         self.infoPage = 0
         self.tick = 0
         self.selectAfterScan = None
+        self.wanted = []  # Films to complete from TMDB.
+        self.total = 0
+        self.errors = 0
+        self.downloading = False
+        self.asked = False
+        self.skipped = set()  # Folders of different films.
+        self.notFound = tmdb.readNotFound()
         self.lastservice = self.playingService()
         for name in ["stageText",
                      "kind",
@@ -136,7 +148,7 @@ class MovieJukebox(Screen):
             "previousList": lambda: self.setFocus((self.focus - 1) % 3),
             "nextList": lambda: self.setFocus((self.focus + 1) % 3),
             "doPathSelect": self.selectPath,
-            "searchImdb": self.searchImdb,
+            "searchImdb": self.searchOnline,
             "showMenu": self.showMenu,
             "channelUp": lambda: self.moveTag(1),
             "channelDown": lambda: self.moveTag(-1)})
@@ -150,6 +162,7 @@ class MovieJukebox(Screen):
         self.connect(self.picload.PictureData, self.decoded)
         self.animationTimer = self.newTimer(self.animate)
         self.coverTimer = self.newTimer(self.loadCovers)
+        self.decodeTimer = self.newTimer(self.decodeFailed)
         self.codeTimer = self.newTimer(self.typingEnded)
         self.infoTimer = self.newTimer(self.nextInfoPage)
         self.scanTimer = self.newTimer(self.scanNow)
@@ -184,7 +197,7 @@ class MovieJukebox(Screen):
 
     def layoutFinished(self):
         self["tagCaption"].setText(_("GENRE"))
-        self["codeCaption"].setText(_("SELECTION"))
+        self.showDownload()
         neon = cfg.neon.value
         self.picture("ring", "keys/ring_" + neon)
         self.picture("tagFocus", "keys/box_" + neon)
@@ -201,11 +214,13 @@ class MovieJukebox(Screen):
         for timer in (
                 self.animationTimer,
                 self.coverTimer,
+                self.decodeTimer,
                 self.codeTimer,
                 self.infoTimer,
                 self.scanTimer):
             timer.stop()
         self.jobs = []
+        self.wanted = []
         self.images.clear()
 
     # Pictures.
@@ -252,15 +267,24 @@ class MovieJukebox(Screen):
             try:
                 self.picload.setPara(
                     (size.width(), size.height(), 1, 1, False, 1, FLAT))
+                self.decodeTimer.start(DECODE_TIMEOUT, True)
                 if self.picload.startDecode(movie.icon) == 0:
                     return  # decoded() comes next.
             except Exception as err:
                 print("[MovieJukebox] Unable to read '%s': %s" % (movie.icon, err))
+            self.decodeTimer.stop()
             self.job = None
+
+    def decodeFailed(self):
+        if self.job is not None:
+            print("[MovieJukebox] Unable to read '%s'" % self.job[1].icon)
+            self.job = None
+            self.loadCovers()
 
     def decoded(self, picInfo=None):
         if self.job is None:
             return
+        self.decodeTimer.stop()
         (widget, movie), self.job = self.job, None
         pointer = self.picload.getData()
         if self.closing:
@@ -311,6 +335,7 @@ class MovieJukebox(Screen):
         self.focus = FILMS
         self.working = False
         self.filter(self.selectAfterScan)
+        self.completeFilms()
 
     def filter(self, select=None):
         """Shows the films of the chosen letter and genre; select: path of the film to stay on."""
@@ -656,6 +681,7 @@ class MovieJukebox(Screen):
         choices = []
         if film:
             choices.append((_("Tag Editor"), self.tagEditor))
+            choices.append((_("Search poster and plot"), self.searchOnline))
             if installed("IMDb"):
                 choices.append((_("Search IMDb"), self.searchImdb))
             if movie.isDirectory:
@@ -669,6 +695,8 @@ class MovieJukebox(Screen):
                     choices.append((_("Burn to DVD..."), self.burnDVD))
             choices.append((_("Delete movie"), self.deleteMovie))
         choices += [
+            (_("Download the missing posters and plots"), self.downloadMissing),
+            (_("Automatic download") + ": " + (_("yes") if cfg.online.value == "yes" else _("no")), self.switchOnline),
             (_("Quick list"), self.quickList),
             (_("Sort by name ascending"), lambda: self.sortBy("name_asc")),
             (_("Sort by name descending"), lambda: self.sortBy("name_desc")),
@@ -851,9 +879,259 @@ class MovieJukebox(Screen):
                 except ERRORS as err:
                     print("[MovieJukebox] Unable to delete '%s%s': %s" % (
                         movie.filename, extra, err))
+        if not (movie.isDvd or movie.isDirectory):
+            self.deletePoster(movie)
         near = self.view[min(self.index + 1, len(self.view) - 1)
                          ].filename if self.view else None
         self.scan(select=near)
+
+    @staticmethod
+    def deletePoster(movie):
+        """film.jpg, unless another film has the same name (film.avi, film.mkv)."""
+        base = splitext(basename(movie.filename))[0]
+        try:
+            others = [name for name in listdir(dirname(movie.filename)) if splitext(name)[
+                0] == base and extension(name) in PLAYABLE]
+            if not others and isfile(movie.posterFile):
+                remove(movie.posterFile)
+        except ERRORS as err:
+            print("[MovieJukebox] Unable to delete '%s': %s" % (
+                movie.posterFile, err))
+
+    # Posters and plots from TMDB, one film at a time.
+    #
+    def showDownload(self, text=None):
+        """On the selection display: the films done, or its usual caption."""
+        if text is None and self.total and self.downloading:
+            text = "%s %d / %d" % (_("DOWNLOAD"),
+                                   self.total - len(self.wanted),
+                                   self.total)
+        self["codeCaption"].setText(text or _("SELECTION"))
+
+    def isActive(self):
+        """No other screen on top: a question can be opened."""
+        return not self.closing and getattr(self, "execing", True)
+
+    def completeFilms(self):
+        """After reading the folders: goes on by itself, or asks the first time."""
+        mode = cfg.online.value
+        if mode == "no" or self.closing:
+            return
+        missing = [movie for movie in self.scanner.movies if movie.incomplete and movie.searchName(
+        ) not in self.notFound and movie.filename not in self.skipped]
+        if not missing:
+            return
+        if mode == "yes":
+            self.startDownload(missing)
+        elif not self.asked and self.isActive():
+            self.asked = True
+            text = _("Some films have no poster or no plot.") + "\n" + \
+                _("Download them from TMDB into the folders of the films?")
+            self.session.openWithCallback(lambda answer: self.onlineAnswered(
+                answer, missing), MessageBox, text, MessageBox.TYPE_YESNO)
+
+    def onlineAnswered(self, answer, missing):
+        self.store(cfg.online, "yes" if answer else "no")
+        if answer:
+            self.startDownload(missing)
+
+    def switchOnline(self):
+        self.store(cfg.online, "no" if cfg.online.value == "yes" else "yes")
+        if cfg.online.value == "yes":
+            self.completeFilms()
+        else:
+            # The film that is being downloaded is the last one.
+            self.wanted = []
+
+    def downloadMissing(self):
+        """From the menu: also the titles not found the last time."""
+        missing = [movie for movie in self.scanner.movies if movie.incomplete]
+        if missing:
+            self.startDownload(missing)
+        else:
+            self.session.open(
+                MessageBox,
+                _("Every film has its poster and its plot."),
+                MessageBox.TYPE_INFO,
+                timeout=6)
+
+    def startDownload(self, movies):
+        self.wanted = list(movies)
+        self.total = len(movies)
+        self.errors = 0
+        self.nextDownload()
+
+    def nextDownload(self):
+        if self.downloading or self.closing:
+            return
+        if not self.wanted:
+            self.total = 0
+            tmdb.writeNotFound(self.notFound)
+            self.showDownload()
+            return
+        movie = self.wanted.pop(0)
+        self.downloading = True
+        self.showDownload()
+
+        def work():
+            if movie.isDirectory:
+                # A folder of different films has no poster of its own.
+                if not self.scanner.playlist(movie.filename):
+                    return "skip"
+            result = tmdb.sure(movie.searchName(), movie.isSeries)
+            return tmdb.download(movie, result) if result else None
+        threads.deferToThread(work).addCallbacks(
+            lambda found: self.downloaded(
+                movie, found), lambda failure: self.downloadFailed(
+                movie, failure))
+
+    def downloaded(self, movie, found):
+        self.downloading = False
+        if found != "skip":  # The network was used, and it answers.
+            self.errors = 0
+        if found is None:
+            self.notFound[movie.searchName()] = int(time.time())
+        elif found == "skip":
+            self.skipped.add(movie.filename)
+        elif not self.filmCompleted(movie, found):
+            self.wanted = []  # The disk does not accept files.
+        elif movie.incomplete:
+            # TMDB has no more than this.
+            self.notFound[movie.searchName()] = int(time.time())
+        self.nextDownload()
+
+    def downloadFailed(self, movie, failure):
+        self.downloading = False
+        print("[MovieJukebox] TMDB, '%s': %s" % (
+            movie.searchName(), failure.getErrorMessage()))
+        self.errors += 1
+        if failure.check(tmdb.SaveError):
+            self.wanted = []
+            if self.isActive():
+                self.failed(failure.getErrorMessage())
+        elif self.errors >= MAX_ERRORS:
+            self.wanted = []
+            if self.isActive():
+                self.session.open(
+                    MessageBox,
+                    _("TMDB can't be reached. Check the network of the receiver."),
+                    MessageBox.TYPE_ERROR,
+                    timeout=8)
+        self.nextDownload()
+
+    def filmCompleted(self, movie, found, replace=False):
+        """Writes the .imdb file and shows the film with its new poster."""
+        genres, text = found
+        have = set(tag.lower() for tag in movie.tags)
+        tags = movie.tags + \
+            [genre for genre in genres if genre.lower() not in have]
+        if replace or not movie.info or tags != movie.tags:
+            written = movie.setImdb(
+                tags, text if text and (
+                    replace or not movie.info) else None)
+        else:
+            written = True
+        movie.forgetIcon()
+        if self.closing:
+            return written
+        chosen = self.scanner.tags[self.tag]
+        self.scanner.collectTags()
+        self.tag = self.scanner.tags.index(
+            chosen) if chosen in self.scanner.tags else 0
+        if self.working:
+            return written
+        self.showRail()
+        if movie in self.view and movie.icon:
+            cell = self.view.index(movie) - self.page * CELLS
+            if 0 <= cell < CELLS:
+                self.jobs.append(("cover%d" % cell, movie))
+                self.coverTimer.start(1, True)
+        if movie is self.current():
+            self.showStage()
+        return written
+
+    def searchOnline(self):
+        """INFO: the films that TMDB finds, to choose the right one."""
+        movie = self.current()
+        if not self.working and movie is not None and not movie.isUp:
+            self.askOnline(movie, movie.searchName())
+
+    def askOnline(self, movie, name):
+        self.showDownload(_("SEARCHING..."))
+        threads.deferToThread(
+            tmdb.search, name, movie.isSeries).addCallbacks(
+            lambda found: self.onlineFound(
+                movie, name, found), lambda failure: self.onlineFound(
+                movie, name, [], failure))
+
+    def onlineFound(self, movie, name, found, failure=None):
+        if self.closing:
+            return
+        self.showDownload()
+        if failure is not None:
+            print("[MovieJukebox] TMDB, '%s': %s" % (
+                name, failure.getErrorMessage()))
+        if not self.isActive():
+            return
+        choices = []
+        for _score, result in found[:15]:
+            kind = _("Film") if result.kind == "movie" else _("Series")
+            title = tmdb.native(result.title)
+            choices.append(
+                ("%s (%s)  -  %s" %
+                 (title,
+                  tmdb.native(
+                      result.year) or "?",
+                     kind),
+                    result))
+        choices.append((_("Search another title..."), "title"))
+        if installed("IMDb"):
+            choices.append((_("Search IMDb"), "imdb"))
+        text = _("TMDB can't be reached. Check the network of the receiver.") if failure is not None else _(
+            "Which one is it?") if found else _("Nothing found.")
+        self.session.openWithCallback(
+            lambda choice=None: self.onlineChosen(
+                movie, name, choice), ChoiceBox, title="%s  %s" %
+            (text, name), list=choices)
+
+    def onlineChosen(self, movie, name, choice):
+        if not choice:
+            return
+        if choice[1] == "imdb":
+            self.openImdb(movie)
+        elif choice[1] == "title":
+            from Screens.VirtualKeyBoard import VirtualKeyBoard
+            self.session.openWithCallback(lambda text=None: text and self.askOnline(
+                movie, text), VirtualKeyBoard, title=_("Search another title..."), text=name)
+        else:
+            self.showDownload(_("DOWNLOAD"))
+            threads.deferToThread(
+                tmdb.download, movie, choice[1], True).addCallbacks(
+                lambda found: self.onlineSaved(
+                    movie, found), self.onlineFailed)
+
+    def onlineSaved(self, movie, found):
+        self.notFound.pop(movie.searchName(), None)
+        written = self.filmCompleted(movie, found, replace=True)
+        if not self.closing:
+            self.showDownload()
+            if not written and self.isActive():
+                self.failed(dirname(movie.filename))
+
+    def onlineFailed(self, failure):
+        print("[MovieJukebox] TMDB: %s" % failure.getErrorMessage())
+        if self.closing:
+            return
+        self.showDownload()
+        if self.isActive():
+            if failure.check(tmdb.SaveError):
+                self.failed(failure.getErrorMessage())
+            else:
+                self.session.open(
+                    MessageBox,
+                    _("TMDB can't be reached. Check the network of the receiver."),
+                    MessageBox.TYPE_ERROR,
+                    timeout=8)
 
     # Tags and IMDb.
     #
@@ -912,10 +1190,26 @@ class MovieJukebox(Screen):
             self.openImdb(movie)
 
     def openImdb(self, movie):
+        poster = []
+
         try:
             from Plugins.Extensions.IMDb.plugin import IMDB
-            self.session.openWithCallback(lambda data=None: self.imdbClosed(
-                movie, data), IMDB, movie.searchName(), callbackNeeded=True)
+
+            class JukeboxIMDB(IMDB):
+                """The IMDb screen deletes its poster when it closes: its address is taken before."""
+
+                def __init__(self, *args, **kwargs):
+                    IMDB.__init__(self, *args, **kwargs)
+                    self.skinName = "IMDB"
+
+                def close(self, *args):
+                    poster.append(getattr(self, "posterurl", None) or "")
+                    IMDB.close(self, *args)
+            self.session.openWithCallback(
+                lambda data=None: self.imdbClosed(movie, data, poster[-1] if poster else ""),
+                JukeboxIMDB,
+                movie.searchName(),
+                callbackNeeded=True)
         except Exception as err:
             print("[MovieJukebox] IMDb: %s" % err)
             self.session.open(
@@ -924,14 +1218,27 @@ class MovieJukebox(Screen):
                 MessageBox.TYPE_ERROR,
                 timeout=6)
 
-    def imdbClosed(self, movie, data):
+    def imdbClosed(self, movie, data, poster=""):
         if isinstance(
                 data, (list, tuple)) and len(data) > 1 and (
                 data[0] or data[1]):
-            self.session.openWithCallback(lambda answer: answer and self.imdbFound(
-                movie, data), MessageBox, _("Did you find the movie you searched for?"))
+            self.session.openWithCallback(
+                lambda answer: answer and self.imdbFound(movie, data, poster),
+                MessageBox,
+                _("Did you find the movie you searched for?"))
 
-    def imdbFound(self, movie, data):
-        if not movie.setImdb(splitTags(data[1] or ""), data[0] or ""):
+    def imdbFound(self, movie, data, poster=""):
+        found = (splitTags(data[1] or ""), data[0] or "")
+        if not self.filmCompleted(movie, found, replace=True):
             self.failed(dirname(movie.filename))
-        self.scan(select=movie.filename)
+        elif poster:
+            # 750 pixels high instead of the full size.
+            url = str(poster).replace("_V1_", "_V1_QL75_UY750_")
+            threads.deferToThread(
+                tmdb.savePoster, url, movie.posterFile).addCallbacks(
+                lambda done: self.filmCompleted(
+                    movie, found, replace=True), self.posterFailed)
+
+    @staticmethod
+    def posterFailed(failure):
+        print("[MovieJukebox] IMDb poster: %s" % failure.getErrorMessage())

@@ -9,8 +9,8 @@ require conf/license/license-gplv2.inc
 inherit gitpkgv allarch
 
 SRCREV = "${AUTOREV}"
-PV = "1.1+git${SRCPV}"
-PKGV = "1.1+git${GITPKGV}"
+PV = "1.2+git${SRCPV}"
+PKGV = "1.2+git${GITPKGV}"
 PR = "r0"
 
 SRC_URI = "git://github.com/Belfagor2005/jukebox.git;protocol=https;branch=main"

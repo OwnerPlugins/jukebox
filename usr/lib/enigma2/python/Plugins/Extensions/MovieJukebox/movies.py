@@ -24,7 +24,7 @@ PLAYABLE = (
     "ts",
     "vob")
 SKIP_FOLDERS = ("lost+found", "usr")
-PICTURES = (".png", ".jpg", ".jpeg")
+PICTURES = (".png", ".jpg", ".jpeg", ".PNG", ".JPG", ".JPEG")
 FOLDER_PICTURES = ("cover", "folder", "poster", "movie")
 DIGITS = "09"  # The letter of the titles that begin with a digit.
 EVERYTHING = "*"
@@ -132,6 +132,9 @@ class Movie(object):
         return self._icon
 
     def _findIcon(self):
+        if os.path.isfile(self.posterFile):
+            # Also the one chosen in place of an older picture.
+            return self.posterFile
         bases = [self.filename]
         if self.isDirectory or self.isDvd:
             bases += [os.path.join(self.filename, name)
@@ -144,6 +147,21 @@ class Movie(object):
                 if os.path.isfile(base + picture):
                     return base + picture
         return ""
+
+    @property
+    def posterFile(self):
+        """Where a downloaded poster is saved: film.jpg next to film.mkv, poster.jpg in a folder."""
+        if self.isDirectory or self.isDvd:
+            return os.path.join(self.filename, "poster.jpg")
+        return os.path.splitext(self.filename)[0] + ".jpg"
+
+    @property
+    def incomplete(self):
+        """Without a poster or a plot."""
+        return not self.isUp and (not self.icon or not self.info)
+
+    def forgetIcon(self):
+        self._icon = None
 
     def facts(self):
         """Size and date, for the line under the plot."""
@@ -206,6 +224,9 @@ class MovieScanner(object):
         self.sort(order)
         self.letters = [EVERYTHING] + \
             sorted(set(movie.letter for movie in self.movies))
+        self.collectTags()
+
+    def collectTags(self):
         self.tags = [allTags()] + sorted(set(
             tag for movie in self.movies for tag in movie.tags), key=lambda tag: tag.lower())
 

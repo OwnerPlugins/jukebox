@@ -10,6 +10,9 @@ msgstr ""
 msgid "All"
 msgstr "Tutti"
 
+msgid "Automatic download"
+msgstr "Download automatico"
+
 msgid "Back"
 msgstr "Indietro"
 
@@ -19,8 +22,14 @@ msgstr "Blu"
 msgid "Burn to DVD..."
 msgstr "Masterizza su DVD..."
 
+msgid "Cast"
+msgstr "Con"
+
 msgid "Cutlist Editor"
 msgstr "Editor dei tagli"
+
+msgid "DOWNLOAD"
+msgstr "SCARICO"
 
 msgid "DVDPlayer is not installed!"
 msgstr "DVDPlayer non è installato!"
@@ -34,11 +43,23 @@ msgstr "Eliminare questo titolo?"
 msgid "Did you find the movie you searched for?"
 msgstr "Hai trovato il film che cercavi?"
 
+msgid "Directed by"
+msgstr "Regia"
+
 msgid "Don't show extended informations"
 msgstr "Nascondi trama e dettagli"
 
 msgid "Don't show sub directories"
 msgstr "Nascondi le sottocartelle"
+
+msgid "Download the missing posters and plots"
+msgstr "Scarica locandine e trame mancanti"
+
+msgid "Download them from TMDB into the folders of the films?"
+msgstr "Scaricarle da TMDB nelle cartelle dei film?"
+
+msgid "Every film has its poster and its plot."
+msgstr "Tutti i film hanno locandina e trama."
 
 msgid "Film"
 msgstr "Film"
@@ -79,6 +100,9 @@ msgstr "Nessun film trovato."
 msgid "No films with this letter and genre."
 msgstr "Nessun film con questa lettera e questo genere."
 
+msgid "Nothing found."
+msgstr "Nessun risultato."
+
 msgid "Number keys"
 msgstr "Tasti numerici"
 
@@ -103,11 +127,20 @@ msgstr "Rosso"
 msgid "Remove series marker"
 msgstr "Togli il segno di serie"
 
+msgid "SEARCHING..."
+msgstr "CERCO..."
+
 msgid "SELECTION"
 msgstr "SELEZIONE"
 
 msgid "Search IMDb"
 msgstr "Cerca su IMDb"
+
+msgid "Search another title..."
+msgstr "Cerca un altro titolo..."
+
+msgid "Search poster and plot"
+msgstr "Cerca locandina e trama"
 
 msgid "Select movie path"
 msgstr "Scegli la cartella dei film"
@@ -136,6 +169,9 @@ msgstr "Mostra i film delle mie cartelle"
 msgid "Show sub directories"
 msgstr "Mostra le sottocartelle"
 
+msgid "Some films have no poster or no plot."
+msgstr "Alcuni film non hanno la locandina o la trama."
+
 msgid "Sort by date ascending"
 msgstr "Ordina per data, dal più vecchio"
 
@@ -156,6 +192,9 @@ msgstr "Interrompere questo film?"
 
 msgid "Stop the moving parts"
 msgstr "Ferma le parti in movimento"
+
+msgid "TMDB can't be reached. Check the network of the receiver."
+msgstr "TMDB non risponde. Controlla la rete del decoder."
 
 msgid "Tag Editor"
 msgstr "Modifica tag"
@@ -180,6 +219,9 @@ msgstr "Ci sono già informazioni da IMDb. Cercare di nuovo?"
 
 msgid "Which genre?"
 msgstr "Quale genere?"
+
+msgid "Which one is it?"
+msgstr "Qual è?"
 
 msgid "Your films in a neon jukebox"
 msgstr "I tuoi film in un jukebox al neon"
@@ -208,14 +250,23 @@ msgstr "elenco"
 msgid "newest first"
 msgstr "dal nuovo"
 
+msgid "no"
+msgstr "no"
+
 msgid "oldest first"
 msgstr "dal vecchio"
 
 msgid "options"
 msgstr "opzioni"
 
+msgid "poster"
+msgstr "locandina"
+
 msgid "sort"
 msgstr "ordina"
 
 msgid "watch"
 msgstr "guarda"
+
+msgid "yes"
+msgstr "sì"

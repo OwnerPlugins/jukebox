@@ -19,6 +19,8 @@ cfg.bookmarks = ConfigSelection(
 cfg.locations = ConfigLocations(default=["/media/hdd/movie/"])
 cfg.show_extralabel = ConfigYesNo(default=True)
 cfg.show_subdirs = ConfigYesNo(default=True)
+# Posters and details from TMDB for the films without: asked the first time.
+cfg.online = ConfigSelection(choices=["ask", "yes", "no"], default="ask")
 cfg.neon = ConfigSelection(choices=NEON, default="blue")
 cfg.animation = ConfigYesNo(default=True)
 # Number keys: the code of a film, as on a jukebox, or the letters as on a

@@ -10,6 +10,9 @@ msgstr ""
 msgid "All"
 msgstr ""
 
+msgid "Automatic download"
+msgstr ""
+
 msgid "Back"
 msgstr ""
 
@@ -19,7 +22,13 @@ msgstr ""
 msgid "Burn to DVD..."
 msgstr ""
 
+msgid "Cast"
+msgstr ""
+
 msgid "Cutlist Editor"
+msgstr ""
+
+msgid "DOWNLOAD"
 msgstr ""
 
 msgid "DVDPlayer is not installed!"
@@ -34,10 +43,22 @@ msgstr ""
 msgid "Did you find the movie you searched for?"
 msgstr ""
 
+msgid "Directed by"
+msgstr ""
+
 msgid "Don't show extended informations"
 msgstr ""
 
 msgid "Don't show sub directories"
+msgstr ""
+
+msgid "Download the missing posters and plots"
+msgstr ""
+
+msgid "Download them from TMDB into the folders of the films?"
+msgstr ""
+
+msgid "Every film has its poster and its plot."
 msgstr ""
 
 msgid "Film"
@@ -79,6 +100,9 @@ msgstr ""
 msgid "No films with this letter and genre."
 msgstr ""
 
+msgid "Nothing found."
+msgstr ""
+
 msgid "Number keys"
 msgstr ""
 
@@ -103,10 +127,19 @@ msgstr ""
 msgid "Remove series marker"
 msgstr ""
 
+msgid "SEARCHING..."
+msgstr ""
+
 msgid "SELECTION"
 msgstr ""
 
 msgid "Search IMDb"
+msgstr ""
+
+msgid "Search another title..."
+msgstr ""
+
+msgid "Search poster and plot"
 msgstr ""
 
 msgid "Select movie path"
@@ -136,6 +169,9 @@ msgstr ""
 msgid "Show sub directories"
 msgstr ""
 
+msgid "Some films have no poster or no plot."
+msgstr ""
+
 msgid "Sort by date ascending"
 msgstr ""
 
@@ -155,6 +191,9 @@ msgid "Stop playing this movie?"
 msgstr ""
 
 msgid "Stop the moving parts"
+msgstr ""
+
+msgid "TMDB can't be reached. Check the network of the receiver."
 msgstr ""
 
 msgid "Tag Editor"
@@ -179,6 +218,9 @@ msgid "There are already IMDb informations. Search again?"
 msgstr ""
 
 msgid "Which genre?"
+msgstr ""
+
+msgid "Which one is it?"
 msgstr ""
 
 msgid "Your films in a neon jukebox"
@@ -208,14 +250,23 @@ msgstr ""
 msgid "newest first"
 msgstr ""
 
+msgid "no"
+msgstr ""
+
 msgid "oldest first"
 msgstr ""
 
 msgid "options"
 msgstr ""
 
+msgid "poster"
+msgstr ""
+
 msgid "sort"
 msgstr ""
 
 msgid "watch"
+msgstr ""
+
+msgid "yes"
 msgstr ""

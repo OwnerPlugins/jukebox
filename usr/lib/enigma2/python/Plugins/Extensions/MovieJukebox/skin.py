@@ -241,7 +241,7 @@ def buildSkin():
     x = 166
     for key, text in (("OK", _("watch")), ("red", _("delete")), ("green", _("list")), ("yellow", _("sort")), ("blue", _("genre")),
                       ("CH+-", _("genre")), ("0-9", _("code") if cfg.numbers.value == "code" else _("letter")),
-                      ("INFO", "IMDb"), ("MENU", _("options")), ("EXIT", _("close"))):
+                      ("INFO", _("poster")), ("MENU", _("options")), ("EXIT", _("close"))):
         skin, x = hint(x, key, text)
         parts.append(skin)
     parts.append("</screen>")
