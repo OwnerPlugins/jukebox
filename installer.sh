@@ -1,8 +1,8 @@
 #!/bin/sh
 # MovieJukebox installer: wget -q "https://raw.githubusercontent.com/Belfagor2005/jukebox/main/installer.sh" -O - | /bin/sh
 
-version='1.3'
-changelog='Fixed flickering on OpenPLi: opaque backgrounds already in the right size'
+version='1.4'
+changelog='- Popup when a new version is available\n- Removed duplicate pictures'
 
 TMPPATH=/tmp/MovieJukebox-install
 FILEPATH=/tmp/MovieJukebox-main.tar.gz

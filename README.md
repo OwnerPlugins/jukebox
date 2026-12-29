@@ -1,7 +1,7 @@
 <h1 align="center">🎬 Movie Jukebox for Enigma2</h1>
 
 <p align="center">
-  <a href="https://github.com/Belfagor2005/jukebox"><img src="https://img.shields.io/badge/Version-1.3-blue.svg" alt="Version 1.3"></a>
+  <a href="https://github.com/Belfagor2005/jukebox"><img src="https://img.shields.io/badge/Version-1.4-blue.svg" alt="Version 1.4"></a>
   <a href="https://www.gnu.org/licenses/gpl-3.0.html"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="GPLv3"></a>
   <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.x-yellow.svg" alt="Python 3"></a>
   <a href="https://github.com/Belfagor2005/jukebox/actions/workflows/pylint.yml"><img src="https://github.com/Belfagor2005/jukebox/actions/workflows/pylint.yml/badge.svg" alt="pylint"></a>

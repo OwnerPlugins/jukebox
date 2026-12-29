@@ -27,6 +27,7 @@ from .movies import DIGITS, PLAYABLE, MovieScanner, allTags, extension, splitTag
 from .player import JukeboxPlayer, movieRef
 from .settings import NEON, SORTS, cfg
 from .skin import CELLS, COLUMNS, FLAT, LETTERS, X, Y, buildSkin, cellPosition, image
+from .updater import UpdateNotifier, settings as updates
 
 FILMS, ALPHABET, TAGS = 0, 1, 2  # What the arrows move.
 REEL_FRAMES, BUBBLE_FRAMES, MARQUEE_FRAMES = 12, 8, 4
@@ -167,6 +168,7 @@ class MovieJukebox(Screen):
         self.infoTimer = self.newTimer(self.nextInfoPage)
         self.scanTimer = self.newTimer(self.scanNow)
         self.onLayoutFinish.append(self.layoutFinished)
+        self.onLayoutFinish.append(UpdateNotifier(self).start)
         self.onClose.append(self.cleanup)
 
     # Enigma2 of the different images.
@@ -711,7 +713,8 @@ class MovieJukebox(Screen):
             (_("Don't show sub directories") if cfg.show_subdirs.value else _("Show sub directories"), self.switchFolders),
             (_("Number keys") + ": " + cfg.numbers.getText(), self.switchNumbers),
             (_("Neon colour") + ": " + cfg.neon.getText(), self.chooseNeon),
-            (_("Stop the moving parts") if cfg.animation.value else _("Start the moving parts"), self.switchAnimation)]
+            (_("Stop the moving parts") if cfg.animation.value else _("Start the moving parts"), self.switchAnimation),
+            (_("Notify new versions") + ": " + (_("yes") if updates.notify.value else _("no")), self.switchNotify)]
         self.session.openWithCallback(
             self.menuChosen,
             ChoiceBox,
@@ -934,6 +937,9 @@ class MovieJukebox(Screen):
         self.store(cfg.online, "yes" if answer else "no")
         if answer:
             self.startDownload(missing)
+
+    def switchNotify(self):
+        self.store(updates.notify, not updates.notify.value)
 
     def switchOnline(self):
         self.store(cfg.online, "no" if cfg.online.value == "yes" else "yes")

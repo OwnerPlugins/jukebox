@@ -75,9 +75,8 @@ def image(name):
 
 
 def cabinet():
-    """The cabinet with its neon, in the size of the screen (so it is not scaled)."""
-    folder = "wqhd" if WIDTH >= 2560 else IMAGES
-    return join(PLUGIN_PATH, "images", folder, "cabinet", "cabinet_%s.jpg" % cfg.neon.value)
+    """The cabinet with its neon: one picture for every screen, scale="1" does the rest."""
+    return join(PLUGIN_PATH, "images", "fhd", "cabinet", "cabinet_%s.jpg" % cfg.neon.value)
 
 
 def cellPosition(cell):
