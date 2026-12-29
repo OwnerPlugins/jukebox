@@ -74,6 +74,12 @@ def image(name):
     return join(PLUGIN_PATH, "images", IMAGES, name + ".png")
 
 
+def cabinet():
+    """The cabinet with its neon, in the size of the screen (so it is not scaled)."""
+    folder = "wqhd" if WIDTH >= 2560 else IMAGES
+    return join(PLUGIN_PATH, "images", folder, "cabinet", "cabinet_%s.jpg" % cfg.neon.value)
+
+
 def cellPosition(cell):
     """Top left corner of a cover with its plate."""
     return 150 + cell % COLUMNS * 232, 602 + cell // COLUMNS * 197
@@ -121,8 +127,8 @@ def buildSkin():
     line, middle, right = 'noWrap="1"', 'halign="center" valign="center" noWrap="1"', 'halign="right" valign="center" noWrap="1"'
     parts = [
         '<screen name="MovieJukebox" position="0,0" size="%d,%d" flags="wfNoBorder" backgroundColor="#0008060C" title="Movie Jukebox">' % (WIDTH, HEIGHT),
-        '<ePixmap pixmap="%s" %s alphatest="blend"%s zPosition="0" />' % (image("cabinet/cabinet"), box(0, 0, 1920, 1080), SCALE),
-        '<ePixmap pixmap="%s" %s alphatest="blend"%s zPosition="1" />' % (image("neon/neon_" + cfg.neon.value), box(0, 0, 1920, 1080), SCALE),
+        # Cabinet and neon are one opaque picture: nothing big to blend on every redraw.
+        '<ePixmap pixmap="%s" %s alphatest="off" scale="1" zPosition="0" />' % (cabinet(), box(0, 0, 1920, 1080)),
         picture("bubblesLeft", 49, 450, 38, 544, 2),
         picture("bubblesRight", 1833, 450, 38, 544, 2),
         picture("reel", 658, 208, 246, 330, 2),

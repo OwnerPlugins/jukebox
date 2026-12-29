@@ -6,7 +6,7 @@ import os
 from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
 
-__version__ = "1.2"
+__version__ = "1.3"
 
 PluginLanguageDomain = "MovieJukebox"
 PluginLanguagePath = "Extensions/MovieJukebox/locale"
